@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1512">
+<title>Central do Anderson</title>
+<style>
+:root{--bg:#0e1512;--panel:#16211b;--panel2:#1c2a21;--line:#2a3d31;--txt:#eef5ef;--mut:#9db3a4;--acc:#35d07f;--acc2:#ffb454;--blue:#5ec8e6;--pink:#f27d9d;--vio:#b49ae0;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a2a 0,transparent 60%),var(--bg);color:var(--txt);padding-bottom:86px}
+header{padding:22px 18px 8px;max-width:1080px;margin:auto}
+h1{margin:0;font-size:clamp(26px,6vw,40px);letter-spacing:-.02em}h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:6px 0 0;font-size:15px}
+main{max-width:1080px;margin:auto;padding:12px 14px 30px}
+section{display:none;animation:fade .25s ease}section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2{font-size:21px;margin:18px 2px 10px}h3{margin:0 0 6px;font-size:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.mut{color:var(--mut);font-size:14px}.big{font-size:30px;font-weight:800}
+.bar{height:10px;background:#0a0f0c;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#7be3a8);border-radius:99px;transition:width .3s}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:#223329;color:var(--txt);border-radius:12px;padding:9px 14px;text-decoration:none;display:inline-block;font-size:14px}
+button:active{transform:scale(.98)}button.primary{background:var(--acc);color:#06210f;border-color:var(--acc);font-weight:700}
+button.ghost{background:transparent}button.danger{color:#ff9a9a}
+input,select,textarea{font:inherit;background:#0c120e;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#24382c;color:#bfe9cf}
+.done{opacity:.55}.done .title{text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,20,16,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;border-radius:0;padding:10px 2px 12px;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button b{font-size:19px;line-height:1}nav button.on{color:var(--acc);font-weight:700}
+@media(min-width:900px){body{padding-bottom:0}nav{top:0;bottom:auto;justify-content:center}nav button{flex:none;padding:12px 22px;flex-direction:row}header{padding-top:84px}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{border-radius:99px;padding:7px 13px}.chip.on{background:var(--acc);color:#06210f;font-weight:700;border-color:var(--acc)}
+.appicon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;flex:none}
+.fav{background:none;border:none;font-size:21px;padding:4px;color:#5b7263}.fav.on{color:var(--acc2)}
+.day{border:1px solid var(--line);border-radius:var(--r);padding:13px;background:var(--panel);margin:10px 0}
+.day.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.cls{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.dot{width:12px;height:12px;border-radius:4px;margin-top:4px;flex:none}
+.heat{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;overflow-x:auto;padding:6px 0}
+.heat i{width:13px;height:13px;border-radius:3px;background:#223329;display:block}
+.heat i.l1{background:#1d5c38}.heat i.l2{background:#27a35c}.heat i.l3{background:var(--acc)}
+.legend{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--mut)}.legend i{width:12px;height:12px;border-radius:3px;background:#223329;display:inline-block}
+form.inline{display:grid;gap:8px}@media(min-width:640px){form.inline{grid-template-columns:110px 1fr auto;align-items:end}}
+footer{max-width:1080px;margin:auto;padding:0 18px 20px;color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--acc);color:#06210f;font-weight:700;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>Central do <span>Anderson</span></h1>
+  <p class="sub">Aplicações, rotina, estudos e hábitos — tudo num lugar só.</p>
+</header>
+
+<main>
+  <!-- HOJE -->
+  <section id="tab-hoje" class="on">
+    <h2 id="hoje-data">Hoje</h2>
+    <div class="grid grid3" id="hoje-cards"></div>
+    <div class="card"><h3>Próximos blocos da rotina</h3><div id="hoje-rotina"></div></div>
+    <div class="card"><h3>Aulas de hoje</h3><div id="hoje-aulas"></div></div>
+    <div class="card"><h3>Hábitos de hoje</h3><div id="hoje-habitos"></div></div>
+  </section>
+
+  <!-- APLICAÇÕES -->
+  <section id="tab-apps">
+    <h2>Minhas aplicações</h2>
+    <input id="busca-app" type="search" placeholder="Buscar aplicação…" aria-label="Buscar aplicação">
+    <div class="chips" id="filtros-app"></div>
+    <div class="grid" id="lista-apps"></div>
+    <p class="mut">Toque na estrela para favoritar. Os favoritos aparecem primeiro.</p>
+  </section>
+
+  <!-- ROTINA -->
+  <section id="tab-rotina">
+    <h2>Rotina diária</h2>
+    <div class="card">
+      <div class="row"><div class="grow"><div class="big" id="rotina-pct">0%</div><div class="mut" id="rotina-resumo"></div></div></div>
+      <div class="bar"><i id="rotina-bar" style="width:0%"></i></div>
+    </div>
+    <div id="lista-rotina"></div>
+    <div class="card">
+      <h3>Adicionar bloco</h3>
+      <form class="inline" id="form-rotina">
+        <div><label for="rot-hora">Horário</label><input id="rot-hora" type="time" required></div>
+        <div><label for="rot-titulo">O que fazer</label><input id="rot-titulo" type="text" placeholder="Ex.: treino, leitura, revisar o dia…" required></div>
+        <button class="primary" type="submit">Adicionar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ESTUDOS -->
+  <section id="tab-estudos">
+    <h2>Grade de estudos</h2>
+    <p class="mut">Escola da semana: <strong id="total-semana"></strong> no total, sexta leve. Marque a aula feita e anote onde parou.</p>
+    <div class="grid grid3" id="resumo-materias"></div>
+    <div id="grade"></div>
+    <button class="ghost" id="reset-semana">Limpar marcações da semana</button>
+  </section>
+
+  <!-- HÁBITOS -->
+  <section id="tab-habitos">
+    <h2>Mapa de hábitos</h2>
+    <div class="card">
+      <h3>Últimas 12 semanas</h3>
+      <div class="heat" id="heatmap" aria-label="Mapa de calor dos hábitos"></div>
+      <div class="legend">Menos <i></i><i style="background:#1d5c38"></i><i style="background:#27a35c"></i><i style="background:var(--acc)"></i> Mais</div>
+    </div>
+    <div id="lista-habitos"></div>
+    <div class="card">
+      <h3>Novo hábito</h3>
+      <form class="inline" id="form-habito" style="grid-template-columns:1fr auto">
+        <div><label for="hab-nome">Nome do hábito</label><input id="hab-nome" type="text" placeholder="Ex.: ler 10 páginas" required></div>
+        <button class="primary" type="submit">Adicionar</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Seus dados ficam salvos neste navegador (localStorage) — nada é enviado para servidor.
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+    <button id="exportar">Exportar backup (.json)</button>
+    <label class="btn" for="importar" style="margin:0;color:var(--txt);font-size:14px">Importar backup</label>
+    <input id="importar" type="file" accept="application/json" hidden>
+  </div>
+</footer>
+
+<nav id="nav" aria-label="Navegação principal"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ dados padrão ============ */
+const APPS = [
+  {id:"periodizacao", nome:"Painel da Periodização", cat:"Treino", icon:"🏊", cor:"#123a4a", desc:"Plano de treino semana a semana, prontidão, sono e treinos do relógio.", url:""},
+  {id:"gastos", nome:"Controle de Gastos e Investimentos", cat:"Finanças", icon:"💰", cor:"#3a3412", desc:"Gastos, investimentos e a projeção rumo à aposentadoria.", url:""},
+  {id:"dither", nome:"Editor Dither e Pixel Art", cat:"Criação", icon:"🎨", cor:"#3a1230", desc:"Dithering, pixel art, lago vivo, pôster de viagem, glitch e mais.", url:""},
+  {id:"proxy", nome:"Criador de Proxy e Polaroid", cat:"Criação", icon:"🖨️", cor:"#123a2a", desc:"Folhas A4 em tamanho real para imprimir, plastificar e recortar.", url:"https://github.com/AndersonLeoni/criador-de-proxy-e-polaroid"},
+  {id:"hub", nome:"Hub de Materiais de IA", cat:"IA", icon:"🧰", cor:"#1d2a4a", desc:"Prompts, templates, skills e guias para criar, vender e gerir.", url:""},
+  {id:"xadrez", nome:"App de Estudos de Xadrez", cat:"Estudos", icon:"♞", cor:"#2a2a2a", desc:"Posições-chave, revisão espaçada e análise pós-jogo por PGN.", url:""},
+  {id:"social", nome:"Social Media", cat:"Conteúdo", icon:"📱", cor:"#4a1d2e", desc:"Posts, legendas, calendário e crescimento do perfil.", url:""},
+  {id:"livros", nome:"Book-to-Skills", cat:"Estudos", icon:"📚", cor:"#3d2b12", desc:"Livros concluídos virando habilidades aplicáveis no treino e na vida.", url:""},
+  {id:"arsenal", nome:"Arsenal de Skills de IA", cat:"IA", icon:"🗂️", cor:"#14332b", desc:"Catálogo de skills e repositórios avaliados, com guias em PDF.", url:"https://github.com/AndersonLeoni/arsenal-de-skills-ia"},
+  {id:"rotina-app", nome:"Rotina 8h20", cat:"Rotina", icon:"🗓️", cor:"#24382c", desc:"A semana organizada em blocos: trabalho, faculdade, treino e estudo.", url:""}
+];
+const MATERIAS = {
+  espanhol:{nome:"Espanhol", cor:"#f27d9d"},
+  devia:{nome:"curso.dev/ia — Felipe Deschamps", cor:"#5ec8e6"},
+  python:{nome:"Fundamentos de Python — DIO", cor:"#ffb454"},
+  lideranca:{nome:"Liderança", cor:"#b49ae0"}
+};
+/* minutos por aula — total da semana: 500 min = 8h20 */
+const GRADE = [
+  {dia:"Segunda", aulas:[["espanhol",40],["python",50]]},
+  {dia:"Terça", aulas:[["devia",60],["espanhol",30]]},
+  {dia:"Quarta", aulas:[["python",50],["lideranca",30]]},
+  {dia:"Quinta", aulas:[["devia",60],["espanhol",30]]},
+  {dia:"Sexta (leve)", aulas:[["espanhol",20],["lideranca",20]]},
+  {dia:"Sábado", aulas:[["python",60],["devia",30]]},
+  {dia:"Domingo", aulas:[["espanhol",20]]}
+];
+const ROTINA_PADRAO = [
+  ["05:30","Acordar e se arrumar"],["06:00","Treino do dia"],["07:30","Café da manhã"],
+  ["08:00","Trabalho"],["12:00","Almoço e pausa"],["13:00","Trabalho"],
+  ["18:00","Estudos (grade da escola)"],["20:00","Jantar e família"],
+  ["21:30","Leitura / revisar o dia"],["22:30","Dormir"]
+];
+const HABITOS_PADRAO = ["Treinei","Estudei","Espanhol do dia","Li um livro","Dormi cedo"];
+
+/* ============ estado (localStorage) ============ */
+const KEY = "central-do-anderson-v1";
+function padrao(){
+  return {
+    favoritos:[],
+    rotina: ROTINA_PADRAO.map(([hora,titulo],i)=>({id:"r"+i,hora,titulo})),
+    rotinaFeita:{},              /* "2026-12-21": ["r0",...] */
+    aulasFeitas:{},              /* "2026-W52-seg-espanhol": true */
+    ondeParou:{},                /* materia: "texto" */
+    habitos: HABITOS_PADRAO.map((nome,i)=>({id:"h"+i,nome})),
+    habitosFeitos:{}             /* "2026-12-21": ["h0",...] */
+  };
+}
+let S;
+try{ S = Object.assign(padrao(), JSON.parse(localStorage.getItem(KEY)||"{}")); }
+catch(e){ S = padrao(); }
+function salvar(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+/* ============ utilidades ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hojeISO(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function somaDias(iso,n){ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return hojeISO(d); }
+function fmtMin(m){ return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0"); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+/* índice do dia na GRADE: segunda=0 … domingo=6 */
+function idxHoje(){ return (new Date().getDay()+6)%7; }
+function chaveSemana(){ /* segunda-feira da semana atual */
+  const d=new Date(); d.setDate(d.getDate()-idxHoje()); return hojeISO(d);
+}
+
+/* ============ navegação ============ */
+const ABAS=[["hoje","🏠","Hoje"],["apps","🧩","Aplicações"],["rotina","🗓️","Rotina"],["estudos","🎓","Estudos"],["habitos","🔥","Hábitos"]];
+$("#nav").innerHTML = ABAS.map(([id,ic,nome],i)=>
+  `<button data-aba="${id}" class="${i===0?"on":""}"><b>${ic}</b>${nome}</button>`).join("");
+$("#nav").addEventListener("click",e=>{
+  const b=e.target.closest("[data-aba]"); if(!b) return;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+b.dataset.aba));
+  window.scrollTo({top:0});
+});
+
+/* ============ HOJE ============ */
+function renderHoje(){
+  const agora=new Date();
+  $("#hoje-data").textContent = agora.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  const feitas=(S.rotinaFeita[hojeISO()]||[]).length, total=S.rotina.length;
+  const aulas=GRADE[idxHoje()].aulas;
+  const habFeitos=(S.habitosFeitos[hojeISO()]||[]).length;
+  $("#hoje-cards").innerHTML=`
+    <div class="card"><div class="mut">Rotina de hoje</div><div class="big">${feitas}/${total}</div>
+      <div class="bar"><i style="width:${total?Math.round(feitas/total*100):0}%"></i></div></div>
+    <div class="card"><div class="mut">Estudos de hoje</div><div class="big">${fmtMin(aulas.reduce((a,c)=>a+c[1],0))}</div>
+      <div class="mut">${aulas.map(c=>esc(MATERIAS[c[0]].nome.split(" — ")[0])).join(" · ")}</div></div>
+    <div class="card"><div class="mut">Hábitos de hoje</div><div class="big">${habFeitos}/${S.habitos.length}</div>
+      <div class="bar"><i style="width:${S.habitos.length?Math.round(habFeitos/S.habitos.length*100):0}%"></i></div></div>`;
+  const horaAgora=String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0");
+  const proximos=S.rotina.filter(r=>r.hora>=horaAgora && !(S.rotinaFeita[hojeISO()]||[]).includes(r.id)).slice(0,3);
+  $("#hoje-rotina").innerHTML = proximos.length
+    ? proximos.map(r=>`<div class="row" style="padding:6px 0"><strong>${esc(r.hora)}</strong><span class="grow">${esc(r.titulo)}</span></div>`).join("")
+    : `<p class="mut">Nada pendente na rotina de hoje. 🎉</p>`;
+  $("#hoje-aulas").innerHTML = aulas.map(([m,min])=>`
+    <div class="row" style="padding:6px 0"><span class="dot" style="background:${MATERIAS[m].cor}"></span>
+    <span class="grow">${esc(MATERIAS[m].nome)}</span><strong>${fmtMin(min)}</strong></div>`).join("");
+  $("#hoje-habitos").innerHTML = S.habitos.map(h=>{
+    const feito=(S.habitosFeitos[hojeISO()]||[]).includes(h.id);
+    return `<div class="row" style="padding:6px 0"><input type="checkbox" data-habito-hoje="${h.id}" ${feito?"checked":""} aria-label="${esc(h.nome)}">
+      <span class="grow ${feito?"done":""}"><span class="title">${esc(h.nome)}</span></span>
+      <span class="mut">🔥 ${sequencia(h.id)}</span></div>`;
+  }).join("") || `<p class="mut">Nenhum hábito cadastrado.</p>`;
+}
+
+/* ============ APLICAÇÕES ============ */
+let filtroCat="Todas";
+function renderApps(){
+  const cats=["Todas",...new Set(APPS.map(a=>a.cat))];
+  $("#filtros-app").innerHTML=cats.map(c=>
+    `<button class="chip ${c===filtroCat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  const q=($("#busca-app").value||"").toLowerCase();
+  const lista=APPS
+    .filter(a=>(filtroCat==="Todas"||a.cat===filtroCat) && (a.nome+" "+a.desc+" "+a.cat).toLowerCase().includes(q))
+    .sort((a,b)=>(S.favoritos.includes(b.id)?1:0)-(S.favoritos.includes(a.id)?1:0));
+  $("#lista-apps").innerHTML = lista.map(a=>`
+    <div class="card" style="margin:0">
+      <div class="row">
+        <div class="appicon" style="background:${a.cor}">${a.icon}</div>
+        <div class="grow"><h3>${esc(a.nome)}</h3><span class="tag">${esc(a.cat)}</span></div>
+        <button class="fav ${S.favoritos.includes(a.id)?"on":""}" data-fav="${a.id}" aria-label="Favoritar ${esc(a.nome)}">${S.favoritos.includes(a.id)?"★":"☆"}</button>
+      </div>
+      <p class="mut">${esc(a.desc)}</p>
+      ${a.url?`<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener">Abrir</a>`
+             :`<span class="mut">App interno — abra pela sua central.</span>`}
+    </div>`).join("") || `<p class="mut">Nenhuma aplicação encontrada.</p>`;
+}
+$("#busca-app").addEventListener("input",renderApps);
+$("#filtros-app").addEventListener("click",e=>{
+  const b=e.target.closest("[data-cat]"); if(!b) return; filtroCat=b.dataset.cat; renderApps();
+});
+$("#lista-apps").addEventListener("click",e=>{
+  const b=e.target.closest("[data-fav]"); if(!b) return;
+  const id=b.dataset.fav;
+  S.favoritos = S.favoritos.includes(id) ? S.favoritos.filter(f=>f!==id) : [...S.favoritos,id];
+  salvar(); renderApps();
+});
+
+/* ============ ROTINA ============ */
+function renderRotina(){
+  const feitas=S.rotinaFeita[hojeISO()]||[];
+  const pct=S.rotina.length?Math.round(feitas.length/S.rotina.length*100):0;
+  $("#rotina-pct").textContent=pct+"%";
+  $("#rotina-resumo").textContent=`${feitas.length} de ${S.rotina.length} blocos feitos hoje`;
+  $("#rotina-bar").style.width=pct+"%";
+  const ordenada=[...S.rotina].sort((a,b)=>a.hora.localeCompare(b.hora));
+  $("#lista-rotina").innerHTML=ordenada.map(r=>{
+    const feito=feitas.includes(r.id);
+    return `<div class="card row ${feito?"done":""}" style="margin:8px 0">
+      <input type="checkbox" data-rotina="${r.id}" ${feito?"checked":""} aria-label="Marcar ${esc(r.titulo)} como feito">
+      <strong>${esc(r.hora)}</strong><span class="grow title">${esc(r.titulo)}</span>
+      <button class="ghost danger" data-apagar-rotina="${r.id}" aria-label="Apagar ${esc(r.titulo)}">✕</button>
+    </div>`;
+  }).join("") || `<p class="mut">Rotina vazia — adicione o primeiro bloco abaixo.</p>`;
+}
+$("#lista-rotina").addEventListener("change",e=>{
+  const id=e.target.dataset.rotina; if(!id) return;
+  const dia=hojeISO(); S.rotinaFeita[dia]=S.rotinaFeita[dia]||[];
+  S.rotinaFeita[dia]=e.target.checked?[...new Set([...S.rotinaFeita[dia],id])]:S.rotinaFeita[dia].filter(x=>x!==id);
+  salvar(); renderRotina(); renderHoje();
+});
+$("#lista-rotina").addEventListener("click",e=>{
+  const b=e.target.closest("[data-apagar-rotina]"); if(!b) return;
+  S.rotina=S.rotina.filter(r=>r.id!==b.dataset.apagarRotina);
+  salvar(); renderRotina(); renderHoje(); toast("Bloco removido da rotina.");
+});
+$("#form-rotina").addEventListener("submit",e=>{
+  e.preventDefault();
+  S.rotina.push({id:"r"+Date.now(),hora:$("#rot-hora").value,titulo:$("#rot-titulo").value.trim()});
+  salvar(); e.target.reset(); renderRotina(); renderHoje(); toast("Bloco adicionado à rotina.");
+});
+
+/* ============ ESTUDOS ============ */
+function renderEstudos(){
+  const total=GRADE.reduce((a,d)=>a+d.aulas.reduce((x,c)=>x+c[1],0),0);
+  $("#total-semana").textContent=fmtMin(total)+" por semana";
+  const porMateria={};
+  GRADE.forEach(d=>d.aulas.forEach(([m,min])=>porMateria[m]=(porMateria[m]||0)+min));
+  $("#resumo-materias").innerHTML=Object.entries(porMateria).map(([m,min])=>`
+    <div class="card" style="margin:0">
+      <div class="row"><span class="dot" style="background:${MATERIAS[m].cor}"></span><h3 class="grow">${esc(MATERIAS[m].nome)}</h3><strong>${fmtMin(min)}</strong></div>
+      <label for="parou-${m}">Onde parei</label>
+      <input id="parou-${m}" data-parou="${m}" type="text" placeholder="Ex.: aula 12, capítulo 3…" value="${esc(S.ondeParou[m]||"")}">
+    </div>`).join("");
+  const sem=chaveSemana();
+  $("#grade").innerHTML=GRADE.map((d,i)=>`
+    <div class="day ${i===idxHoje()?"today":""}">
+      <div class="row"><h3 class="grow">${esc(d.dia)}${i===idxHoje()?" · hoje":""}</h3>
+      <span class="mut">${fmtMin(d.aulas.reduce((a,c)=>a+c[1],0))}</span></div>
+      ${d.aulas.map(([m,min])=>{
+        const chave=`${sem}-${i}-${m}`, feito=!!S.aulasFeitas[chave];
+        return `<div class="cls ${feito?"done":""}">
+          <input type="checkbox" data-aula="${chave}" ${feito?"checked":""} aria-label="Marcar aula de ${esc(MATERIAS[m].nome)} de ${esc(d.dia)}">
+          <span class="dot" style="background:${MATERIAS[m].cor}"></span>
+          <span class="grow title">${esc(MATERIAS[m].nome)}</span><strong>${fmtMin(min)}</strong>
+        </div>`;
+      }).join("")}
+    </div>`).join("");
+}
+$("#grade").addEventListener("change",e=>{
+  const chave=e.target.dataset.aula; if(!chave) return;
+  if(e.target.checked) S.aulasFeitas[chave]=true; else delete S.aulasFeitas[chave];
+  salvar(); renderEstudos();
+});
+$("#resumo-materias").addEventListener("change",e=>{
+  const m=e.target.dataset.parou; if(!m) return;
+  S.ondeParou[m]=e.target.value.trim(); salvar(); toast("Anotado onde você parou.");
+});
+$("#reset-semana").addEventListener("click",()=>{
+  const sem=chaveSemana();
+  Object.keys(S.aulasFeitas).forEach(k=>{ if(k.startsWith(sem)) delete S.aulasFeitas[k]; });
+  salvar(); renderEstudos(); toast("Marcações da semana limpas.");
+});
+
+/* ============ HÁBITOS ============ */
+function sequencia(id){
+  let n=0, dia=hojeISO();
+  if(!(S.habitosFeitos[dia]||[]).includes(id)) dia=somaDias(dia,-1); /* hoje ainda pode fazer */
+  while((S.habitosFeitos[dia]||[]).includes(id)){ n++; dia=somaDias(dia,-1); }
+  return n;
+}
+function renderHabitos(){
+  /* heatmap: 12 semanas terminando hoje, colunas = semanas, linhas = dias */
+  const fim=hojeISO(); let celulas="";
+  for(let s=11;s>=0;s--) for(let d=6;d>=0;d--){
+    const dia=somaDias(fim,-(s*7+d));
+    const feitos=(S.habitosFeitos[dia]||[]).length;
+    const nivel = feitos===0?0 : feitos<=Math.ceil(S.habitos.length/3)?1 : feitos<=Math.ceil(S.habitos.length*2/3)?2 : 3;
+    celulas+=`<i class="${nivel?"l"+nivel:""}" title="${dia}: ${feitos} hábito(s)"></i>`;
+  }
+  $("#heatmap").innerHTML=celulas;
+  $("#lista-habitos").innerHTML=S.habitos.map(h=>{
+    const feito=(S.habitosFeitos[hojeISO()]||[]).includes(h.id);
+    return `<div class="card row ${feito?"done":""}" style="margin:8px 0">
+      <input type="checkbox" data-habito="${h.id}" ${feito?"checked":""} aria-label="Marcar hábito ${esc(h.nome)} hoje">
+      <span class="grow title"><strong>${esc(h.nome)}</strong></span>
+      <span class="mut">🔥 ${sequencia(h.id)} dia(s)</span>
+      <button class="ghost danger" data-apagar-habito="${h.id}" aria-label="Apagar hábito ${esc(h.nome)}">✕</button>
+    </div>`;
+  }).join("") || `<p class="mut">Nenhum hábito ainda — adicione o primeiro abaixo.</p>`;
+}
+function alternarHabito(id,checked){
+  const dia=hojeISO(); S.habitosFeitos[dia]=S.habitosFeitos[dia]||[];
+  S.habitosFeitos[dia]=checked?[...new Set([...S.habitosFeitos[dia],id])]:S.habitosFeitos[dia].filter(x=>x!==id);
+  salvar(); renderHabitos(); renderHoje();
+}
+$("#lista-habitos").addEventListener("change",e=>{
+  if(e.target.dataset.habito) alternarHabito(e.target.dataset.habito,e.target.checked);
+});
+$("#hoje-habitos").addEventListener("change",e=>{
+  if(e.target.dataset.habitoHoje) alternarHabito(e.target.dataset.habitoHoje,e.target.checked);
+});
+$("#lista-habitos").addEventListener("click",e=>{
+  const b=e.target.closest("[data-apagar-habito]"); if(!b) return;
+  S.habitos=S.habitos.filter(h=>h.id!==b.dataset.apagarHabito);
+  salvar(); renderHabitos(); renderHoje(); toast("Hábito removido.");
+});
+$("#form-habito").addEventListener("submit",e=>{
+  e.preventDefault();
+  S.habitos.push({id:"h"+Date.now(),nome:$("#hab-nome").value.trim()});
+  salvar(); e.target.reset(); renderHabitos(); renderHoje(); toast("Hábito adicionado.");
+});
+
+/* ============ backup ============ */
+$("#exportar").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="central-do-anderson-backup.json"; a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#importar").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(txt=>{
+    try{ S=Object.assign(padrao(),JSON.parse(txt)); salvar(); renderTudo(); toast("Backup importado."); }
+    catch(err){ toast("Arquivo inválido — nada foi alterado."); }
+  });
+});
+
+/* ============ início ============ */
+function renderTudo(){ renderHoje(); renderApps(); renderRotina(); renderEstudos(); renderHabitos(); }
+renderTudo();
+</script>
+</body>
+</html>
